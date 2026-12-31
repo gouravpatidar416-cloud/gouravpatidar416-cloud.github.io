@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gourav Patidar | Quality Analyst & Digital Marketing Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-hover: #1e293b;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --badge-bg: rgba(56, 189, 248, 0.12);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-glow: rgba(2, 132, 199, 0.12);
+      --badge-bg: rgba(2, 132, 199, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    [data-theme="light"] header {
+      background: rgba(248, 250, 252, 0.85);
+    }
+
+    .nav-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Layout */
+    main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 2.25rem;
+      font-size: 0.98rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      text-align: left;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+
+    .stat-card h3 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .card .org {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Skills */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .skill-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      nav a {
+        display: none;
+      }
+      .hero {
+        padding: 3.5rem 0 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Gourav<span>.</span></a>
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀️</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" style="border-bottom: none; padding-bottom: 2.5rem;">
+      <span class="pill">Udaipur, Rajasthan • Open to Collaborations</span>
+      <h1>Hi, I'm <span>Gourav Patidar</span>.</h1>
+      <p>
+        Senior Quality Analyst at ARCGATE LLP with 10+ years of experience in quality and analytics workflows, paired with Digital Marketing expertise (SEO, PPC / Google Ads, Web Analytics) and Web Development.
+      </p>
+      <div class="btn-group">
+        <a href="mailto:gourav.patidar416@gmail.com" class="btn btn-primary">Email Me</a>
+        <a href="https://github.com/gouravpatidar416-cloud" target="_blank" class="btn btn-secondary">GitHub Profile</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>10+ Yrs</h3>
+          <p>Quality & Analytics Experience</p>
+        </div>
+        <div class="stat-card">
+          <h3>SEO & PPC</h3>
+          <p>Campaign Strategy & ROI Focus</p>
+        </div>
+        <div class="stat-card">
+          <h3>MBA (HR)</h3>
+          <p>Vikram University + B.E. (ECE)</p>
+        </div>
+        <div class="stat-card">
+          <h3>Web Dev</h3>
+          <p>Digital Growth & Landing Pages</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-sub">A blend of enterprise quality analytics and hands-on digital marketing execution.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-meta">March 2025 – Present</div>
+          <h3>Senior Quality Analyst</h3>
+          <div class="org">ARCGATE LLP • Udaipur</div>
+          <ul>
+            <li>Leading quality assurance workflows, issue analysis, and corrective action recommendations.</li>
+            <li>Driving data-backed optimization and process consistency across teams.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-meta">December 2015 – March 2025</div>
+          <h3>Quality Analyst</h3>
+          <div class="org">ARCGATE LLP • Udaipur</div>
+          <ul>
+            <li>Monitored social media for trending news, ideas, and feedback to improve client strategies.</li>
+            <li>Evaluated web analytics to recommend proactive adjustments for optimization.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-meta">April 2023 – Present</div>
+          <h3>Digital Marketing Specialist</h3>
+          <div class="org">Freelance (Part-Time)</div>
+          <ul>
+            <li>Strategized and executed SEO campaigns to grow organic search traffic.</li>
+            <li>Managed PPC campaigns, keyword research, and analytics reporting for diverse clients.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-meta">January 2023 – April 2023</div>
+          <h3>Digital Marketing Intern</h3>
+          <div class="org">360 Growth Marketing Company</div>
+          <ul>
+            <li>Collaborated on SEO, content marketing, and paid advertising strategies.</li>
+            <li>Built Google Ads campaigns and delivered actionable outcome reports.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">Skills & Certifications</h2>
+      <p class="section-sub">Core competencies across marketing, analytics, and web technologies.</p>
+      <div class="skills-wrap" style="margin-bottom: 1.75rem;">
+        <span class="skill-tag">Search Engine Optimization (SEO)</span>
+        <span class="skill-tag">Pay-Per-Click (PPC) / Google Ads</span>
+        <span class="skill-tag">Social Media Marketing</span>
+        <span class="skill-tag">Web Analytics</span>
+        <span class="skill-tag">Business Analytics with Excel</span>
+        <span class="skill-tag">Web Development</span>
+        <span class="skill-tag">MS Office & Reporting</span>
+        <span class="skill-tag">Internet Research</span>
+        <span class="skill-tag">Quality Audits & Issue Analysis</span>
+      </div>
+      <div class="card">
+        <div class="card-meta">Certifications</div>
+        <p style="color: var(--muted); font-size: 0.94rem;">
+          Professional Certificate in Digital Marketing (Simplilearn / Purdue University) • Fundamentals of Digital Marketing & SEO • Pay-Per-Click (PPC) / Google Ads • Web Analytics • Business Analytics with Excel • Social Media Marketing
+        </p>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2 class="section-title">Education & Training</h2>
+      <p class="section-sub">Academic background and industrial exposure.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-meta">2023</div>
+          <h3>Professional Certificate in Digital Marketing</h3>
+          <div class="org">Simplilearn (Purdue University)</div>
+        </div>
+        <div class="card">
+          <div class="card-meta">2017</div>
+          <h3>MBA (Human Resources)</h3>
+          <div class="org">Vikram University, Ujjain</div>
+        </div>
+        <div class="card">
+          <div class="card-meta">2014</div>
+          <h3>B.E. Electronics & Communication Engineering</h3>
+          <div class="org">Srajan Institute of Technology, Ratlam • CGPA: 7.2</div>
+        </div>
+        <div class="card">
+          <div class="card-meta">Industrial Training</div>
+          <h3>Doordarshan Kendra & Vikram Cement</h3>
+          <div class="org">Indore (1 Month – Broadcast/Earth Station) • Khor, Neemuch (45 Days – HRM)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-sub">Interested in digital marketing, analytics, or web development collaborations? Reach out directly.</p>
+      <div class="btn-group">
+        <a href="mailto:gourav.patidar416@gmail.com" class="btn btn-primary">gourav.patidar416@gmail.com</a>
+        <a href="https://github.com/gouravpatidar416-cloud" target="_blank" class="btn btn-secondary">GitHub: @gouravpatidar416-cloud</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Gourav Patidar • Built & hosted on GitHub Pages</p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    btn.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      btn.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>
